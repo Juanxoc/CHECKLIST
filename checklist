@@ -1,0 +1,72 @@
+import { useState } from 'react';
+
+const days = [
+  'Día 1', 'Día 2', 'Día 3', 'Día 4', 'Día 5', 'Día 6', 'Día 7'
+];
+
+const tasks = [
+  'Levantarse a la misma hora',
+  'Ejercicio 30 min',
+  'Sin redes antes de 9am',
+  'Alimentación consciente',
+  'Hábito incómodo hecho',
+  'Revisar metas del negocio',
+  'Acción generadora de ingresos',
+  'Organizar tareas',
+  'Analizar errores y mejoras',
+  'Aprender algo nuevo',
+  'No estar disponible 24/7',
+  'Conversaciones con propósito',
+  'Evitar charlas innecesarias',
+  'Seguridad emocional',
+  'Fortalecer marco mental'
+];
+
+export default function SeguimientoAltoValor() {
+  const [data, setData] = useState(
+    tasks.map(task => ({
+      name: task,
+      checks: Array(days.length).fill(false),
+    }))
+  );
+
+  const toggleCheck = (taskIndex, dayIndex) => {
+    const newData = [...data];
+    newData[taskIndex].checks[dayIndex] = !newData[taskIndex].checks[dayIndex];
+    setData(newData);
+  };
+
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Seguimiento Hombre de Alto Valor</h1>
+      <div className="overflow-auto">
+        <table className="table-auto border-collapse w-full">
+          <thead>
+            <tr>
+              <th className="border px-2 py-1 text-left">Tarea</th>
+              {days.map((day, idx) => (
+                <th key={idx} className="border px-2 py-1 text-center">{day}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((task, taskIndex) => (
+              <tr key={taskIndex}>
+                <td className="border px-2 py-1">{task.name}</td>
+                {task.checks.map((checked, dayIndex) => (
+                  <td
+                    key={dayIndex}
+                    className="border px-2 py-1 text-center cursor-pointer"
+                    onClick={() => toggleCheck(taskIndex, dayIndex)}
+                  >
+                    {checked ? '✅' : '❌'}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
